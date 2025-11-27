@@ -93,7 +93,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </div>
               </nav>
             </SheetContent>
+          </Sheet>
         </div>
+      </div>
       </header>
 
       <div className="flex">

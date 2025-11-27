@@ -51,9 +51,9 @@ export function Markdown({ content }: { content: string }) {
       return (
         <motion.div
             key={index}
-            initial={isArabicLine ? { opacity: 0, height: 0 } : false}
-            animate={isArabicLine ? { opacity: 1, height: 'auto' } : false}
-            exit={isArabicLine ? { opacity: 0, height: 0 } : false}
+            initial={isArabicLine ? { opacity: 0, height: 0 } : {}}
+            animate={isArabicLine ? { opacity: 1, height: 'auto' } : {}}
+            exit={isArabicLine ? { opacity: 0, height: 0 } : {}}
         >
         <p className={lineClass} dir={isArabicLine ? "rtl" : "ltr"}>
           {parts.map((part, i) => {
