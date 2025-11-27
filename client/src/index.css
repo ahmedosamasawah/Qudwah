@@ -77,8 +77,9 @@
     @apply font-display;
   }
   .arabic {
-    @apply font-display;
+    @apply font-display text-3xl leading-loose;
     direction: rtl;
+    text-align: right;
   }
 }
 

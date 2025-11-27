@@ -14,7 +14,9 @@ const createCommonLessons = (role: Role): Module[] => [
         content: `
 # The Pillar of Deen
 
-The Prophet (peace be upon him) said: *"The head of the matter is Islam, its pillar is the Prayer..."* (Tirmidhi)
+The Prophet (peace be upon him) said: 
+**رَأْسُ الأَمْرِ الإِسْلامُ وَعَمُودُهُ الصَّلاةُ**
+*"The head of the matter is Islam, its pillar is the Prayer..."* (Tirmidhi)
 
 Salah is your direct connection to your Creator. It is not just a ritual, but a meeting. When you stand for prayer, you are standing before the King of Kings.
 
@@ -60,7 +62,10 @@ Before you can enter the state of prayer, you must meet specific conditions (Shu
         content: `
 # The Opening Takbir
 
-The prayer begins with **Takbirat al-Ihram**. This is the saying of *"Allahu Akbar"* (Allah is the Greatest).
+The prayer begins with **Takbirat al-Ihram**. This is the saying of:
+
+**اللَّهُ أَكْبَرُ**
+*"Allahu Akbar"* (Allah is the Greatest).
 
 ### How to perform it:
 1. Face the Qiblah.
@@ -132,6 +137,14 @@ Keep your eyes focused on the place of Sujud (prostration). Do not look around.
 
 The Prophet (peace be upon him) said: *"There is no prayer for the one who does not recite the Opening of the Book (Al-Fatiha)."*
 
+**بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ**
+**الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ**
+**الرَّحْمَٰنِ الرَّحِيمِ**
+**مَالِكِ يَوْمِ الدِّينِ**
+**إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ**
+**اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ**
+**صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ**
+
 ### Your Duty as a ${role.charAt(0).toUpperCase() + role.slice(1)} (${madhhab})
 ${getRecitationRule(role, madhhab)}
 
@@ -158,7 +171,11 @@ ${role === 'imam' ? "As an Imam, your recitation must be clear and correct. In F
 Bend at the waist until your back is straight. Place your hands on your knees, fingers spread.
 
 ### Adhkar of Ruku
-Say *"Subhana Rabbiyal Azeem"* (Glory be to my Lord, the Magnificent) three times.
+Say this three times:
+
+**سُبْحَانَ رَبِّيَ الْعَظِيمِ**
+*"Subhana Rabbiyal Azeem"* 
+(Glory be to my Lord, the Magnificent)
 
 ${madhhab === 'hanafi' ? "**Note:** Men should keep elbows away from sides. Women should keep them close and tuck in." : ""}
         `,
@@ -180,7 +197,11 @@ Go down to the floor placing 7 bones on the ground:
 4. Two feet (toes facing Qiblah)
 
 ### Adhkar of Sujud
-Say *"Subhana Rabbiyal A'la"* (Glory be to my Lord, the Most High) three times.
+Say this three times:
+
+**سُبْحَانَ رَبِّيَ الْأَعْلَى**
+*"Subhana Rabbiyal A'la"* 
+(Glory be to my Lord, the Most High)
         `,
         durationMinutes: 5,
         isCompleted: false,

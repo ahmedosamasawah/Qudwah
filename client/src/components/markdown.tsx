@@ -1,11 +1,24 @@
 import React from 'react';
 
 export function Markdown({ content }: { content: string }) {
+  // Helper to detect Arabic text
+  const isArabic = (text: string) => {
+    const arabicPattern = /[\u0600-\u06FF]/;
+    return arabicPattern.test(text);
+  };
+
   // Very simple markdown parser for the MVP
-  // In production, use react-markdown
   const processContent = (text: string) => {
     const lines = text.split('\n');
     return lines.map((line, index) => {
+      // Check for explicit Arabic blocks or auto-detect
+      // If a line is purely Arabic or starts with specific marker
+      const isArabicLine = isArabic(line) && line.split(' ').length < 20; // Heuristic: short to medium lines with Arabic are likely verses/duas
+      
+      const lineClass = isArabicLine 
+        ? "arabic text-3xl text-primary my-4 px-4 border-r-4 border-accent/50 bg-accent/5 rounded-l-lg py-2" 
+        : "mb-2 leading-relaxed text-foreground/80 text-lg font-serif";
+
       if (line.startsWith('# ')) {
         return <h1 key={index} className="text-3xl md:text-4xl font-display font-bold mt-8 mb-4 text-primary">{line.replace('# ', '')}</h1>;
       }
@@ -28,7 +41,7 @@ export function Markdown({ content }: { content: string }) {
       // Bold text processing
       const parts = line.split(/(\*\*.*?\*\*)/g);
       return (
-        <p key={index} className="mb-2 leading-relaxed text-foreground/80 text-lg font-serif">
+        <p key={index} className={lineClass} dir={isArabicLine ? "rtl" : "ltr"}>
           {parts.map((part, i) => {
             if (part.startsWith('**') && part.endsWith('**')) {
               return <strong key={i} className="font-bold text-foreground">{part.slice(2, -2)}</strong>;
