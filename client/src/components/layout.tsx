@@ -1,13 +1,13 @@
 import { Link, useLocation } from "wouter";
 import { useAppStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
-import { Moon, Home, BookOpen, MessageCircle, Menu, Settings } from "lucide-react";
+import { Moon, Home, BookOpen, MessageCircle, Menu, Settings, Languages } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
-  const { madhhab, role, resetProgress } = useAppStore();
+  const { madhhab, role, resetProgress, showArabic, toggleArabic } = useAppStore();
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
@@ -27,27 +27,54 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
             <span className="font-display font-bold text-xl">Sallu</span>
           </div>
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] sm:w-[400px]">
-              <nav className="flex flex-col gap-4 mt-8">
-                {navItems.map((item) => (
-                  <Link key={item.href} href={item.href}>
-                    <Button
-                      variant={location === item.href ? "secondary" : "ghost"}
-                      className="w-full justify-start gap-3 text-lg font-serif"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <item.icon className="h-5 w-5" />
-                      {item.label}
-                    </Button>
-                  </Link>
-                ))}
-                <div className="mt-auto pt-8 border-t">
+          
+          <div className="flex items-center gap-2">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={toggleArabic}
+              className="hidden sm:flex gap-2 text-muted-foreground hover:text-primary"
+            >
+              <Languages className="h-4 w-4" />
+              <span className="font-bold text-xs">{showArabic ? 'AR' : 'EN'}</span>
+            </Button>
+
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[300px] sm:w-[400px]">
+                <nav className="flex flex-col gap-4 mt-8">
+                  {navItems.map((item) => (
+                    <Link key={item.href} href={item.href}>
+                      <Button
+                        variant={location === item.href ? "secondary" : "ghost"}
+                        className="w-full justify-start gap-3 text-lg font-serif"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        <item.icon className="h-5 w-5" />
+                        {item.label}
+                      </Button>
+                    </Link>
+                  ))}
+                  
+                  <div className="py-4">
+                     <Button 
+                        variant="outline" 
+                        className="w-full justify-between"
+                        onClick={toggleArabic}
+                      >
+                        <span className="flex items-center gap-2">
+                          <Languages className="h-4 w-4" />
+                          Arabic Script
+                        </span>
+                        <span className="font-bold text-primary">{showArabic ? 'ON' : 'OFF'}</span>
+                      </Button>
+                  </div>
+
+                  <div className="mt-auto pt-8 border-t">
                   <div className="px-4 py-2">
                     <p className="text-xs text-muted-foreground uppercase tracking-widest">Current Path</p>
                     <p className="font-medium capitalize text-primary">{madhhab} · {role}</p>
@@ -66,7 +93,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </div>
               </nav>
             </SheetContent>
-          </Sheet>
         </div>
       </header>
 
@@ -93,15 +119,29 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="p-4 border-t bg-sidebar/50">
-             <div className="rounded-lg border bg-background p-4 shadow-sm">
+             <div className="rounded-lg border bg-background p-4 shadow-sm mb-4">
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Your Path</p>
                 <p className="font-display text-lg capitalize text-primary">{madhhab}</p>
                 <p className="text-sm text-muted-foreground capitalize">{role}</p>
              </div>
+             
+             <Button 
+                variant="outline" 
+                size="sm" 
+                className="w-full mb-2 justify-between"
+                onClick={toggleArabic}
+              >
+                <span className="flex items-center gap-2 text-xs">
+                  <Languages className="h-3 w-3" />
+                  Arabic
+                </span>
+                <span className="font-bold text-xs text-primary">{showArabic ? 'ON' : 'OFF'}</span>
+              </Button>
+
              <Button 
                 variant="ghost" 
                 size="sm" 
-                className="w-full mt-2 text-muted-foreground hover:text-destructive transition-colors"
+                className="w-full text-muted-foreground hover:text-destructive transition-colors"
                 onClick={resetProgress}
               >
                 Reset Journey
