@@ -1,0 +1,110 @@
+export type Language = 'en' | 'ar';
+
+export const translations = {
+  en: {
+    appTitle: 'Sallu',
+    nav: {
+      journey: 'Journey',
+      lessons: 'Lessons',
+      assistant: 'Fiqh AI',
+      settings: 'Settings',
+    },
+    onboarding: {
+      selectMadhhab: 'Select your Madhhab',
+      selectRole: 'Select your Role',
+      madhhabDesc: 'Choose the school of jurisprudence you follow.',
+      roleDesc: 'Are you learning to lead the prayer or follow the Imam?',
+      next: 'Next Step',
+      start: 'Start Journey',
+      imam: 'Imam',
+      imamDesc: 'I want to learn how to lead others in prayer.',
+      mamum: 'Ma\'mum',
+      mamumDesc: 'I want to learn how to follow the Imam correctly.',
+    },
+    dashboard: {
+      welcome: 'Welcome back',
+      journeyTitle: 'Your Journey to Perfect Prayer',
+      progress: 'Course Progress',
+      continue: 'Continue',
+      completed: 'Alhamdulillah, Course Completed!',
+      curriculum: 'Course Curriculum',
+      module: 'Module',
+      min: 'min',
+    },
+    lesson: {
+      back: 'Back to Curriculum',
+      lesson: 'Lesson',
+      of: 'of',
+      markComplete: 'Mark Complete & Next',
+      completed: 'Completed',
+      previous: 'Previous',
+      madhhabNote: 'Madhhab Note',
+    },
+    assistant: {
+      title: 'Fiqh Assistant',
+      subtitle: 'Ask about rulings, mistakes, or method.',
+      placeholder: 'Ask a question (e.g., \'I forgot Al-Fatiha\')...',
+      greeting: 'As-salamu alaykum. I am your Fiqh Assistant. I see you are following the **{madhhab}** school as a **{role}**. How can I help you with your prayer today?',
+    },
+    common: {
+      reset: 'Reset Progress',
+      path: 'Your Path',
+      language: 'Language',
+      ar: 'Arabic',
+      en: 'English',
+    }
+  },
+  ar: {
+    appTitle: 'صلوا',
+    nav: {
+      journey: 'رحلتك',
+      lessons: 'الدروس',
+      assistant: 'المساعد الفقهي',
+      settings: 'الإعدادات',
+    },
+    onboarding: {
+      selectMadhhab: 'اختر المذهب',
+      selectRole: 'اختر دورك',
+      madhhabDesc: 'اختر المذهب الفقهي الذي تتبعه.',
+      roleDesc: 'هل تتعلم لتؤم الناس أم لتأتم بالإمام؟',
+      next: 'الخطوة التالية',
+      start: 'ابدأ الرحلة',
+      imam: 'إمام',
+      imamDesc: 'أريد أن أتعلم كيف أؤم الناس في الصلاة.',
+      mamum: 'مأموم',
+      mamumDesc: 'أريد أن أتعلم كيف أتابع الإمام بشكل صحيح.',
+    },
+    dashboard: {
+      welcome: 'أهلاً بك من جديد',
+      journeyTitle: 'رحلتك لإتقان الصلاة',
+      progress: 'تقدم الدورة',
+      continue: 'تابع',
+      completed: 'الحمد لله، اكتملت الدورة!',
+      curriculum: 'محتوى الدورة',
+      module: 'الوحدة',
+      min: 'دقيقة',
+    },
+    lesson: {
+      back: 'العودة للمنهج',
+      lesson: 'درس',
+      of: 'من',
+      markComplete: 'اكتمل وانتقل للتالي',
+      completed: 'مكتمل',
+      previous: 'السابق',
+      madhhabNote: 'تنبيه المذهب',
+    },
+    assistant: {
+      title: 'المساعد الفقهي',
+      subtitle: 'اسأل عن الأحكام، الأخطاء، أو الكيفية.',
+      placeholder: 'اسأل سؤالاً (مثلاً: نسيت الفاتحة)...',
+      greeting: 'السلام عليكم. أنا مساعدك الفقهي. أرى أنك تتبع المذهب **{madhhab}** بصفتك **{role}**. كيف يمكنني مساعدتك في صلاتك اليوم؟',
+    },
+    common: {
+      reset: 'إعادة ضبط التقدم',
+      path: 'مسارك',
+      language: 'اللغة',
+      ar: 'العربية',
+      en: 'English',
+    }
+  }
+};

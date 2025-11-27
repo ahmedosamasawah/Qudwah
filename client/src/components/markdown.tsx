@@ -1,10 +1,7 @@
 import React from 'react';
-import { useAppStore } from '@/lib/store';
 import { AnimatePresence, motion } from 'framer-motion';
 
 export function Markdown({ content }: { content: string }) {
-  const { showArabic } = useAppStore();
-
   // Helper to detect Arabic text
   const isArabic = (text: string) => {
     const arabicPattern = /[\u0600-\u06FF]/;
@@ -19,10 +16,6 @@ export function Markdown({ content }: { content: string }) {
       // If a line is purely Arabic or starts with specific marker
       const isArabicLine = isArabic(line) && line.split(' ').length < 20; // Heuristic: short to medium lines with Arabic are likely verses/duas
       
-      if (isArabicLine && !showArabic) {
-        return null;
-      }
-
       const lineClass = isArabicLine 
         ? "arabic text-3xl text-primary my-4 px-4 border-r-4 border-accent/50 bg-accent/5 rounded-l-lg py-2" 
         : "mb-2 leading-relaxed text-foreground/80 text-lg font-serif";
@@ -49,27 +42,22 @@ export function Markdown({ content }: { content: string }) {
       // Bold text processing
       const parts = line.split(/(\*\*.*?\*\*)/g);
       return (
-        <motion.div
-            key={index}
-            initial={isArabicLine ? { opacity: 0, height: 0 } : {}}
-            animate={isArabicLine ? { opacity: 1, height: 'auto' } : {}}
-            exit={isArabicLine ? { opacity: 0, height: 0 } : {}}
-        >
-        <p className={lineClass} dir={isArabicLine ? "rtl" : "ltr"}>
-          {parts.map((part, i) => {
-            if (part.startsWith('**') && part.endsWith('**')) {
-              return <strong key={i} className="font-bold text-foreground">{part.slice(2, -2)}</strong>;
-            }
-             if (part.startsWith('*') && part.endsWith('*')) {
-              return <em key={i} className="italic text-foreground">{part.slice(1, -1)}</em>;
-            }
-            return part;
-          })}
-        </p>
-        </motion.div>
+        <div key={index}>
+          <p className={lineClass} dir={isArabicLine ? "rtl" : "auto"}>
+            {parts.map((part, i) => {
+              if (part.startsWith('**') && part.endsWith('**')) {
+                return <strong key={i} className="font-bold text-foreground">{part.slice(2, -2)}</strong>;
+              }
+              if (part.startsWith('*') && part.endsWith('*')) {
+                return <em key={i} className="italic text-foreground">{part.slice(1, -1)}</em>;
+              }
+              return part;
+            })}
+          </p>
+        </div>
       );
     });
   };
 
-  return <div className="max-w-prose mx-auto"><AnimatePresence>{processContent(content)}</AnimatePresence></div>;
+  return <div className="max-w-prose mx-auto">{processContent(content)}</div>;
 }

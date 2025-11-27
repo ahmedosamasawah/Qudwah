@@ -7,10 +7,13 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Circle, PlayCircle } from "lucide-react";
+import { translations } from "@/lib/i18n";
 
 export default function Dashboard() {
-  const { madhhab, role, hasOnboarded, completedLessons } = useAppStore();
+  const { madhhab, role, hasOnboarded, completedLessons, language } = useAppStore();
   const [, setLocation] = useLocation();
+  
+  const t = translations[language];
 
   useEffect(() => {
     if (!hasOnboarded) {
@@ -36,23 +39,26 @@ export default function Dashboard() {
   // Find next lesson
   const nextLesson = allLessons.find(l => !completedLessons.includes(l.id));
 
+  const displayTitle = language === 'ar' ? (path.titleAr || path.title) : path.title;
+  const displayDesc = language === 'ar' ? (path.descriptionAr || path.description) : path.description;
+
   return (
     <Layout>
       <div className="space-y-8">
         {/* Hero Section */}
         <div className="relative rounded-3xl bg-primary text-primary-foreground overflow-hidden p-8 md:p-12 shadow-xl">
-           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />
+           <div className={`absolute top-0 ${language === 'ar' ? 'left-0 -translate-x-1/4' : 'right-0 translate-x-1/4'} w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2`} />
            
            <div className="relative z-10">
-             <p className="text-primary-foreground/80 font-medium mb-2">Welcome back</p>
+             <p className="text-primary-foreground/80 font-medium mb-2">{t.dashboard.welcome}</p>
              <h1 className="text-3xl md:text-5xl font-display font-bold mb-6">
-               Your Journey to <br/> Perfect Prayer
+               {t.dashboard.journeyTitle}
              </h1>
              
              <div className="flex items-center gap-4 mb-8">
                <div className="flex-1 max-w-xs">
                  <div className="flex justify-between text-sm mb-2">
-                   <span>Course Progress</span>
+                   <span>{t.dashboard.progress}</span>
                    <span className="font-mono">{progressPercentage}%</span>
                  </div>
                  <Progress value={progressPercentage} className="h-2 bg-primary-foreground/20" />
@@ -62,14 +68,14 @@ export default function Dashboard() {
              {nextLesson ? (
                <Link href={`/lesson/${nextLesson.id}`}>
                  <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-full font-semibold shadow-lg shadow-black/10">
-                   <PlayCircle className="mr-2 h-5 w-5" />
-                   Continue: {nextLesson.title}
+                   <PlayCircle className={`h-5 w-5 ${language === 'ar' ? 'ml-2' : 'mr-2'}`} />
+                   {t.dashboard.continue}: {language === 'ar' ? (nextLesson.titleAr || nextLesson.title) : nextLesson.title}
                  </Button>
                </Link>
              ) : (
                <div className="inline-flex items-center bg-white/20 backdrop-blur px-4 py-2 rounded-full">
-                 <CheckCircle2 className="mr-2 h-5 w-5" />
-                 Alhamdulillah, Course Completed!
+                 <CheckCircle2 className={`h-5 w-5 ${language === 'ar' ? 'ml-2' : 'mr-2'}`} />
+                 {t.dashboard.completed}
                </div>
              )}
            </div>
@@ -77,18 +83,24 @@ export default function Dashboard() {
 
         {/* Modules */}
         <div className="grid grid-cols-1 gap-6">
-          <h2 className="text-2xl font-display font-bold text-primary">Course Curriculum</h2>
+          <h2 className="text-2xl font-display font-bold text-primary">{t.dashboard.curriculum}</h2>
           
           {path.modules.map((module, modIndex) => (
             <Card key={module.id} className="border-none shadow-sm bg-card/50 backdrop-blur-sm overflow-hidden">
               <CardHeader className="bg-sidebar/50 border-b pb-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">Module {modIndex + 1}</p>
-                    <CardTitle className="font-display text-xl">{module.title}</CardTitle>
+                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">
+                      {t.dashboard.module} {modIndex + 1}
+                    </p>
+                    <CardTitle className="font-display text-xl">
+                      {language === 'ar' ? (module.titleAr || module.title) : module.title}
+                    </CardTitle>
                   </div>
                 </div>
-                <CardDescription className="mt-1">{module.description}</CardDescription>
+                <CardDescription className="mt-1">
+                  {language === 'ar' ? (module.descriptionAr || module.description) : module.description}
+                </CardDescription>
               </CardHeader>
               <CardContent className="p-0">
                 <div className="divide-y">
@@ -108,7 +120,7 @@ export default function Dashboard() {
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
                               <h4 className={`font-semibold ${isCompleted ? 'line-through text-muted-foreground' : 'text-foreground group-hover:text-primary'}`}>
-                                {lesson.title}
+                                {language === 'ar' ? (lesson.titleAr || lesson.title) : lesson.title}
                               </h4>
                               {lesson.arabicTerm && (
                                 <span className="text-xs px-2 py-0.5 rounded-full bg-primary/5 text-primary font-medium font-display">
@@ -116,11 +128,13 @@ export default function Dashboard() {
                                 </span>
                               )}
                             </div>
-                            <p className="text-sm text-muted-foreground line-clamp-1">{lesson.description}</p>
+                            <p className="text-sm text-muted-foreground line-clamp-1">
+                              {language === 'ar' ? (lesson.descriptionAr || lesson.description) : lesson.description}
+                            </p>
                           </div>
                           
                           <div className="text-right text-xs text-muted-foreground font-mono hidden sm:block">
-                            {lesson.durationMinutes} min
+                            {lesson.durationMinutes} {t.dashboard.min}
                           </div>
                         </div>
                       </Link>

@@ -5,13 +5,16 @@ import { Madhhab, Role } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Languages, ArrowLeft } from "lucide-react";
+import { translations } from "@/lib/i18n";
 
 export default function Onboarding() {
   const [step, setStep] = useState<1 | 2>(1);
-  const { setMadhhab, setRole, completeOnboarding } = useAppStore();
+  const { setMadhhab, setRole, completeOnboarding, language, toggleLanguage } = useAppStore();
   const [, setLocation] = useLocation();
   
+  const t = translations[language];
+
   const [selectedMadhhab, setSelectedLocalMadhhab] = useState<Madhhab | null>(null);
   const [selectedRole, setSelectedLocalRole] = useState<Role | null>(null);
 
@@ -21,6 +24,15 @@ export default function Onboarding() {
     { id: 'maliki', title: 'Maliki', desc: 'Prevalent in North and West Africa.' },
     { id: 'hanbali', title: 'Hanbali', desc: 'Prevalent in the Arabian Peninsula.' },
   ];
+
+  const madhhabsAr: { id: Madhhab; title: string; desc: string }[] = [
+    { id: 'hanafi', title: 'الحنفي', desc: 'منتشر في جنوب آسيا، تركيا، وآسيا الوسطى.' },
+    { id: 'shafii', title: 'الشافعي', desc: 'منتشر في شرق أفريقيا، جنوب شرق آسيا، وأجزاء من الشرق الأوسط.' },
+    { id: 'maliki', title: 'المالكي', desc: 'منتشر في شمال وغرب أفريقيا.' },
+    { id: 'hanbali', title: 'الحنبلي', desc: 'منتشر في شبه الجزيرة العربية.' },
+  ];
+
+  const displayMadhhabs = language === 'ar' ? madhhabsAr : madhhabs;
 
   const handleFinish = () => {
     if (selectedMadhhab && selectedRole) {
@@ -32,7 +44,16 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6 bg-texture">
+    <div className="min-h-screen bg-background flex items-center justify-center p-6 bg-texture" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+      
+      {/* Language Toggle for Onboarding */}
+      <div className="absolute top-6 right-6">
+        <Button variant="ghost" onClick={toggleLanguage} className="flex gap-2">
+          <Languages className="h-4 w-4" />
+          {language === 'ar' ? 'English' : 'العربية'}
+        </Button>
+      </div>
+
       <div className="max-w-2xl w-full">
         <div className="mb-8 text-center">
            <div className="inline-block h-2 w-24 bg-gray-200 rounded-full mb-8 overflow-hidden">
@@ -43,12 +64,10 @@ export default function Onboarding() {
              />
            </div>
            <h1 className="text-3xl md:text-4xl font-display font-bold text-primary mb-2">
-             {step === 1 ? "Select your Madhhab" : "Select your Role"}
+             {step === 1 ? t.onboarding.selectMadhhab : t.onboarding.selectRole}
            </h1>
            <p className="text-muted-foreground font-serif">
-             {step === 1 
-               ? "Choose the school of jurisprudence you follow." 
-               : "Are you learning to lead the prayer or follow the Imam?"}
+             {step === 1 ? t.onboarding.madhhabDesc : t.onboarding.roleDesc}
            </p>
         </div>
 
@@ -61,14 +80,14 @@ export default function Onboarding() {
               exit={{ opacity: 0, x: -20 }}
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
-              {madhhabs.map((m) => (
+              {displayMadhhabs.map((m) => (
                 <Card 
                   key={m.id}
                   className={`p-6 cursor-pointer transition-all hover:scale-[1.02] border-2 relative overflow-hidden ${selectedMadhhab === m.id ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}
                   onClick={() => setSelectedLocalMadhhab(m.id)}
                 >
                   {selectedMadhhab === m.id && (
-                    <div className="absolute top-3 right-3 text-primary bg-white rounded-full p-1 shadow-sm">
+                    <div className={`absolute top-3 ${language === 'ar' ? 'left-3' : 'right-3'} text-primary bg-white rounded-full p-1 shadow-sm`}>
                       <Check className="h-4 w-4" />
                     </div>
                   )}
@@ -93,10 +112,10 @@ export default function Onboarding() {
                   🎤
                 </div>
                 <div>
-                   <h3 className="font-display text-xl font-bold mb-1">Imam</h3>
-                   <p className="text-sm text-muted-foreground">I want to learn how to lead others in prayer.</p>
+                   <h3 className="font-display text-xl font-bold mb-1">{t.onboarding.imam}</h3>
+                   <p className="text-sm text-muted-foreground">{t.onboarding.imamDesc}</p>
                 </div>
-                {selectedRole === 'imam' && <Check className="ml-auto text-primary h-6 w-6" />}
+                {selectedRole === 'imam' && <Check className={`ml-auto text-primary h-6 w-6 ${language === 'ar' ? 'mr-auto ml-0' : 'ml-auto'}`} />}
               </Card>
 
               <Card 
@@ -107,10 +126,10 @@ export default function Onboarding() {
                   👥
                 </div>
                 <div>
-                   <h3 className="font-display text-xl font-bold mb-1">Ma'mum</h3>
-                   <p className="text-sm text-muted-foreground">I want to learn how to follow the Imam correctly.</p>
+                   <h3 className="font-display text-xl font-bold mb-1">{t.onboarding.mamum}</h3>
+                   <p className="text-sm text-muted-foreground">{t.onboarding.mamumDesc}</p>
                 </div>
-                {selectedRole === 'mamum' && <Check className="ml-auto text-primary h-6 w-6" />}
+                {selectedRole === 'mamum' && <Check className={`ml-auto text-primary h-6 w-6 ${language === 'ar' ? 'mr-auto ml-0' : 'ml-auto'}`} />}
               </Card>
             </motion.div>
           )}
@@ -126,8 +145,8 @@ export default function Onboarding() {
               else handleFinish();
             }}
           >
-            {step === 1 ? "Next Step" : "Start Journey"}
-            <ArrowRight className="ml-2 h-4 w-4" />
+            {step === 1 ? t.onboarding.next : t.onboarding.start}
+            {language === 'ar' ? <ArrowLeft className="mr-2 h-4 w-4" /> : <ArrowRight className="ml-2 h-4 w-4" />}
           </Button>
         </div>
       </div>

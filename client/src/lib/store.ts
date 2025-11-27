@@ -7,7 +7,7 @@ interface AppState {
   madhhab: Madhhab | null;
   role: Role | null;
   hasOnboarded: boolean;
-  showArabic: boolean;
+  language: 'en' | 'ar';
 
   // Progress
   completedLessons: string[];
@@ -16,7 +16,7 @@ interface AppState {
   // Actions
   setMadhhab: (madhhab: Madhhab) => void;
   setRole: (role: Role) => void;
-  toggleArabic: () => void;
+  toggleLanguage: () => void;
   completeOnboarding: () => void;
   markLessonComplete: (lessonId: string) => void;
   setCurrentLesson: (lessonId: string) => void;
@@ -29,13 +29,13 @@ export const useAppStore = create<AppState>()(
       madhhab: null,
       role: null,
       hasOnboarded: false,
-      showArabic: true,
+      language: 'en',
       completedLessons: [],
       currentLessonId: null,
 
       setMadhhab: (madhhab) => set({ madhhab }),
       setRole: (role) => set({ role }),
-      toggleArabic: () => set((state) => ({ showArabic: !state.showArabic })),
+      toggleLanguage: () => set((state) => ({ language: state.language === 'en' ? 'ar' : 'en' })),
       completeOnboarding: () => set({ hasOnboarded: true }),
       
       markLessonComplete: (lessonId) => 
@@ -51,7 +51,7 @@ export const useAppStore = create<AppState>()(
         madhhab: null, 
         role: null, 
         hasOnboarded: false, 
-        showArabic: true,
+        language: 'en',
         completedLessons: [], 
         currentLessonId: null 
       }),
