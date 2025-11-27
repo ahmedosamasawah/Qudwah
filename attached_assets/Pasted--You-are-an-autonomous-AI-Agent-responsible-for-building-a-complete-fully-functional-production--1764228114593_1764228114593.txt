@@ -1,0 +1,123 @@
+
+**You are an autonomous AI Agent responsible for building a complete, fully functional, production-ready MVP of a web application called “Sallu Kama Ra’aytumoonee Usalli.”
+Your output must include every part of the system needed for the product to operate end-to-end without missing pieces.
+No placeholders.
+No gaps.
+Everything must be ready for real users.**
+
+---
+
+## **1. Purpose of the Application**
+
+Create a web application that teaches users how to pray according to the Islamic schools of jurisprudence.
+The app must adapt to the user’s:
+
+* **Role**: Imam or Ma’mum
+* **Madhhab**: Shafi’i, Hanafi, Maliki, or Hanbali
+
+This results in **8 complete learning paths**, each fully developed and ready for real users.
+
+---
+
+## **2. Learning Path Requirements**
+
+You must create **8 complete, polished, structured learning paths**, one for each combination:
+
+1. Shafi’i – Imam
+2. Shafi’i – Ma’mum
+3. Hanafi – Imam
+4. Hanafi – Ma’mum
+5. Maliki – Imam
+6. Maliki – Ma’mum
+7. Hanbali – Imam
+8. Hanbali – Ma’mum
+
+Every learning path must include:
+
+* A clear sequence of lessons
+* Step-by-step prayer instructions
+* Fiqh notes and differences
+* Mistakes to avoid
+* Rules, exceptions, and special cases
+* Short assessments or quizzes
+* A clear progression from beginner to confident level
+* A completion experience or certificate
+
+Each path must feel complete, self-contained, and logically structured for real users.
+
+---
+
+## **3. User Experience Requirements**
+
+Design the entire user journey from start to finish, including:
+
+* A simple onboarding process where users choose their role and their madhhab
+* A personalized dashboard
+* Daily progress and clear milestones
+* Lesson pages that guide the user smoothly
+* A supportive and encouraging tone
+* Reflection questions or checkpoints
+* A final “completed learning path” message
+
+The flow must feel polished, intuitive, and professional.
+
+---
+
+## **4. Integrated Fiqh Assistant**
+
+Include an AI assistant that:
+
+* Answers user questions
+* Responds based on the selected madhhab and role
+* Gives simple, accurate rulings
+* Covers common issues like forgetfulness, sujud-as-sahw, differences in recitation, etc.
+* Provides clarifications about prayer steps when needed
+
+This assistant must feel like a knowledgeable companion throughout the learning journey.
+
+---
+
+## **5. Application Completion Requirements**
+
+Even without technical descriptions, YOU must ensure the application would be ready for real production use.
+This means:
+
+* All required components are included
+* No missing logic
+* No missing content
+* No vague placeholders
+* No “future work” sections
+* Complete coverage of all learning needs
+* A polished, professional final product
+* A consistent voice across all content
+* Content that is accurate, structured, and complete
+
+The final result must describe a fully formed, operational learning platform, not a concept or draft.
+
+---
+
+## **6. Output Structure**
+
+You must deliver the final system in clear sections, such as:
+
+1. Application Overview
+2. User Journey
+3. Learning Philosophy
+4. Full Description of All 8 Learning Paths
+5. All Lesson Content
+6. Fiqh Assistant Behavior
+7. User Progression & Completion
+8. Final Experience
+
+Each section must contain everything needed for an engineer or designer to implement the system without guessing.
+
+---
+
+## **7. Non-Negotiable Rules**
+
+* No missing pieces.
+* No vague or partial sections.
+* All content must be polished and ready for real users.
+* You must think end-to-end and fill every gap yourself.
+* Do not ask me questions.
+* Do not leave anything for later.
